@@ -1,0 +1,117 @@
+:root {
+    --ams-bg: #f4f7fb;
+    --ams-surface: #ffffff;
+    --ams-sidebar: #111827;
+    --ams-sidebar-hover: #1f2937;
+    --ams-primary: #2563eb;
+    --ams-primary-600: #1d4ed8;
+    --ams-text: #0f172a;
+    --ams-muted: #64748b;
+    --ams-border: #e2e8f0;
+    --ams-success: #16a34a;
+    --ams-warning: #d97706;
+    --ams-danger: #dc2626;
+    --ams-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --ams-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.1);
+    --ams-radius: 12px;
+}
+
+body.ams-app {
+    background: var(--ams-bg);
+    color: var(--ams-text);
+    font-family: Inter, "Segoe UI", Roboto, sans-serif;
+}
+
+.ams-layout {
+    min-height: 100vh;
+}
+
+.ams-sidebar {
+    width: 272px;
+    background: var(--ams-sidebar);
+    color: #e5e7eb;
+    transition: transform 0.3s ease, width 0.3s ease;
+}
+
+.ams-sidebar .nav-link {
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 0.625rem 0.875rem;
+}
+
+.ams-sidebar .nav-link:hover,
+.ams-sidebar .nav-link.active {
+    background: var(--ams-sidebar-hover);
+    color: #fff;
+}
+
+.ams-topbar {
+    background: var(--ams-surface);
+    border-bottom: 1px solid var(--ams-border);
+    box-shadow: var(--ams-shadow-sm);
+}
+
+.ams-card {
+    background: var(--ams-surface);
+    border: 1px solid var(--ams-border);
+    border-radius: var(--ams-radius);
+    box-shadow: var(--ams-shadow-sm);
+}
+
+.ams-form-control,
+.ams-form-select {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0.625rem 0.75rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ams-form-control:focus,
+.ams-form-select:focus {
+    border-color: var(--ams-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.ams-table-wrap {
+    background: var(--ams-surface);
+    border: 1px solid var(--ams-border);
+    border-radius: var(--ams-radius);
+    padding: 0.75rem;
+}
+
+table.dataTable thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+}
+
+.ams-modal .modal-content {
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--ams-shadow-md);
+    animation: amsModalIn 0.24s ease;
+}
+
+@keyframes amsModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 992px) {
+    .ams-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1040;
+        transform: translateX(-100%);
+    }
+
+    .ams-sidebar.is-open {
+        transform: translateX(0);
+    }
+}
